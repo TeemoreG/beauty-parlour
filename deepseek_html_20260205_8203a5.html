@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Parlour Westlands | Luxury Hair & Beauty Services in Nairobi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4789;
+            --secondary: #E8B86D;
+            --accent: #D4AF37;
+            --dark: #1a1a1a;
+            --light: #fefefe;
+            --bg: #f9f7f4;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --border: #e0d5c7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #a855a8 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 71, 137, 0.3);
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 71, 137, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0ea 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 71, 137, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #a855a8 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(139, 71, 137, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 71, 137, 0.4);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--primary);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .secondary-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image-grid {
+            position: relative;
+            height: 600px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .hero-img {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-img:nth-child(1) {
+            grid-row: 1 / 3;
+        }
+
+        .hero-img:nth-child(2) {
+            grid-row: 1 / 2;
+        }
+
+        .hero-img:nth-child(3) {
+            grid-row: 2 / 3;
+        }
+
+        /* Our Story Section */
+        .story-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .story-highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0ea 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 71, 137, 0.15);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 2rem;
+        }
+
+        .service-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-info p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-list li {
+            padding: 0.6rem 0;
+            color: var(--text);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            margin-right: 0.8rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .service-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .service-btn:hover {
+            background: #a855a8;
+            transform: translateX(5px);
+        }
+
+        /* Location & Contact */
+        .contact-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group label .required {
+            color: var(--primary);
+        }
+
+        .form-input {
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(139, 71, 137, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #a855a8 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 5px 20px rgba(139, 71, 137, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 71, 137, 0.4);
+        }
+
+        .order-summary {
+            background: #f9f7f4;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .order-summary h4 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .order-summary p {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 5px 35px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0d0d0d;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-description {
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 3rem 5%;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image-grid {
+                margin-top: 3rem;
+                height: 500px;
+            }
+
+            .story-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Beauty Parlour Westlands</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Location</a></li>
+        </ul>
+        <a href="#order" class="book-btn" onclick="openOrderModal()">Book Now</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Nairobi's Premier <span class="highlight">Beauty Destination</span></h1>
+            <p>For over a decade, Beauty Parlour Westlands has been at the forefront of luxury hair and beauty care in Nairobi. Our internationally-trained stylists blend artistic vision with technical excellence to deliver truly transformative results in our elegant Westlands salon or at the comfort of your home.</p>
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="openOrderModal()">Book Your Appointment</button>
+                <a href="#services" class="secondary-btn">Explore Our Services</a>
+            </div>
+        </div>
+        <div class="hero-image-grid">
+            <div class="hero-img">
+                <img src="https://i.ibb.co/hRhJCmK8/IMG-2595-min-768x768.jpg" alt="Professional hair styling at our salon">
+            </div>
+            <div class="hero-img">
+                <img src="https://i.ibb.co/M5J9HrWx/IMG-2573-min-768x768.jpg" alt="Luxury beauty services experience">
+            </div>
+            <div class="hero-img">
+                <img src="https://i.ibb.co/d09C81jX/360089031-844459333704033-1684076599023767208-n.jpg" alt="Client hair transformation results">
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section" id="story">
+        <div class="story-grid">
+            <div class="story-content">
+                <h2>Our Story of Beauty & Excellence</h2>
+                <p>Founded in 2012, Beauty Parlour Westlands began with a simple vision: to create a sanctuary where artistry meets personalized care in the heart of Nairobi's vibrant Westlands district.</p>
+                <p>Over the years, we have cultivated a team of <span class="story-highlight">internationally certified stylists</span> who continuously train in the latest techniques from global beauty capitals like London, Milan, and New York.</p>
+                <p>We pride ourselves on using only <span class="story-highlight">premium, ethically-sourced products</span> and 100% human hair for all our extensions and wigs. Our commitment to hygiene, customer education, and aftercare sets us apart as a trusted leader in Kenya's beauty industry.</p>
+                <p>More than just a salon, we are a community dedicated to enhancing confidence and celebrating individual beauty in all its forms.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://i.ibb.co/sdpzNbyt/stylist-woman-taking-care-her-client-afro-hair-23-2149259373.avif" alt="Our stylist providing personalized consultation">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <div class="section-tag">Signature Services</div>
+            <h2 class="section-title">Expert Beauty & Hair Care</h2>
+            <p class="section-description">We offer a comprehensive range of luxury services, available in-salon or through our convenient mobile service across Westlands and select Nairobi neighborhoods.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Hair Extensions & Weaving -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/fVhCd3NL/v-bw.jpg" alt="Professional hair extensions application" class="service-img">
+                <div class="service-info">
+                    <h3>Hair Extensions & Weaving</h3>
+                    <p>Add length, volume, and versatility with our premium 100% human hair extensions. We specialize in seamless, damage-free application methods that protect your natural hair.</p>
+                    <div class="service-price">From KES 3,500</div>
+                    <ul class="service-list">
+                        <li><strong>Micro-Link & Nano-Ring:</strong> No-glue, reusable method</li>
+                        <li><strong>Invisible Weaves:</strong> Undetectable, flat seams</li>
+                        <li><strong>Precision Cutting & Blending:</strong> Customized to your face shape</li>
+                        <li><strong>Hair Quality:</strong> Brazilian, Peruvian, Malaysian</li>
+                        <li><strong>Free Consultation:</strong> Includes hair strand test</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Hair Extensions & Weaving', 'KES 3,500')">Book This Service</button>
+                </div>
+            </div>
+
+            <!-- Wig Services -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/Z3SdGhM/female-hairstylist-showing-wigs-customer-600nw-2198624057.webp" alt="Custom wig fitting and consultation" class="service-img">
+                <div class="service-info">
+                    <h3>Custom Wig Design & Services</h3>
+                    <p>From ready-to-wear to fully customized creations, our wig services offer the ultimate in convenience and style. Perfect for medical hair loss, protective styling, or a glamorous change.</p>
+                    <div class="service-price">From KES 4,000</div>
+                    <ul class="service-list">
+                        <li><strong>Custom Cap Construction:</strong> Made-to-measure for perfect fit</li>
+                        <li><strong>Lace Front & Full Lace Wigs:</strong> Undetectable hairlines</li>
+                        <li><strong>Professional Installation:</strong> Secure, comfortable wear</li>
+                        <li><strong>Styling & Coloring:</strong> Custom cut and color on the wig</li>
+                        <li><strong>Maintenance & Repair:</strong> Washing, re-styling, and lace repair</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Custom Wig Services', 'KES 4,000')">Book This Service</button>
+                </div>
+            </div>
+
+            <!-- Hair Coloring -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/MLs1KDq/IMG-9765.jpg" alt="Vibrant professional hair coloring" class="service-img">
+                <div class="service-info">
+                    <h3>Advanced Hair Coloring</h3>
+                    <p>Transform your look with our expert color services. We use premium, ammonia-free dyes and advanced techniques like balayage and ombré to create stunning, multi-dimensional color.</p>
+                    <div class="service-price">From KES 2,500</div>
+                    <ul class="service-list">
+                        <li><strong>Balayage & Ombré:</strong> Hand-painted, sun-kissed effects</li>
+                        <li><strong>Full Color & Root Touch-Ups:</strong> Even, vibrant coverage</li>
+                        <li><strong>Highlights & Lowlights:</strong> For depth and dimension</li>
+                        <li><strong>Color Correction:</strong> Expert fixing of botched jobs</li>
+                        <li><strong>Olaplex Treatment:</strong> Bond builder included with all color services</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Advanced Hair Coloring', 'KES 2,500')">Book This Service</button>
+                </div>
+            </div>
+
+            <!-- Braids & Protective Styles -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/zh09gSST/IMG-2336.jpg" alt="Intricate braided protective style" class="service-img">
+                <div class="service-info">
+                    <h3>Braids & Protective Styling</h3>
+                    <p>Protect your natural hair while looking fabulous with our range of braided styles. We use gentle techniques and quality synthetic or human hair to ensure your style is beautiful and your scalp is healthy.</p>
+                    <div class="service-price">From KES 2,000</div>
+                    <ul class="service-list">
+                        <li><strong>Box Braids & Knotless Braids:</strong> Tension-free, scalp-friendly</li>
+                        <li><strong>Cornrows & Ghana Weaving:</strong> Intricate and durable</li>
+                        <li><strong>Twists & Loc Installation:</strong> For starting or maintaining locs</li>
+                        <li><strong>Pre-Braiding Treatment:</strong> Includes wash, condition, and scalp prep</li>
+                        <li><strong>Style Duration:</strong> 4-8 weeks with proper care advice</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Braids & Protective Styling', 'KES 2,000')">Book This Service</button>
+                </div>
+            </div>
+
+            <!-- Mobile Nail Services -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/fzp3bFgP/Black-owned-nail-salons-PHOTO-TWO-1024x768.webp" alt="Mobile manicure and pedicure service" class="service-img">
+                <div class="service-info">
+                    <h3>Mobile Nail Salon</h3>
+                    <p>Enjoy a luxury manicure and pedicure in the comfort of your home or office. Our mobile nail technicians bring a full salon setup to you, ensuring a pristine and relaxing experience.</p>
+                    <div class="service-price">From KES 1,500</div>
+                    <ul class="service-list">
+                        <li><strong>Gel & Acrylic Manicures:</strong> Long-lasting, chip-resistant</li>
+                        <li><strong>Spa Pedicures:</strong> Exfoliation, massage, and grooming</li>
+                        <li><strong>Nail Art & Design:</strong> Hand-painted designs, gems, foils</li>
+                        <li><strong>Sanitation Protocol:</strong> All tools sterilized and kits are disposable</li>
+                        <li><strong>Service Area:</strong> Westlands, Kilimani, Lavington, Kileleshwa, and surrounds</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Mobile Nail Salon Service', 'KES 1,500')">Book This Service</button>
+                </div>
+            </div>
+
+            <!-- Scalp & Hair Treatment -->
+            <div class="service-card">
+                <img src="https://i.ibb.co/zTGKz9nS/5-VAT7-EJKTVCJXFUNSCX4-NVLPYM.jpg" alt="Professional scalp analysis and treatment" class="service-img">
+                <div class="service-info">
+                    <h3>Scalp & Hair Health Treatments</h3>
+                    <p>Address hair loss, thinning, dryness, and scalp conditions with our targeted therapeutic treatments. We use clinical-grade products and technology to promote healthy hair growth.</p>
+                    <div class="service-price">From KES 2,800</div>
+                    <ul class="service-list">
+                        <li><strong>Scalp Analysis:</strong> Micro-camera examination</li>
+                        <li><strong>Treatment for Alopecia/Thinning:</strong> Custom serum regimens</li>
+                        <li><strong>Deep Hydration Therapy:</strong> For dry, brittle hair</li>
+                        <li><strong>Follicle Stimulation:</strong> Includes massage and LED light therapy</li>
+                        <li><strong>Product Regimen:</strong> Personalized take-home care plan</li>
+                    </ul>
+                    <button class="service-btn" onclick="orderService('Scalp & Hair Health Treatment', 'KES 2,800')">Book This Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <div class="section-tag">Visit Us</div>
+            <h2 class="section-title">Our Salon & Contact Details</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.818554424154!2d36.805846!3d-1.268498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1737f2d2a2c7%3A0xe26d6606a5d1c7d5!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1619782976735!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>We are conveniently located in the heart of Westlands, Nairobi. For mobile services, we cover a wide area. Reach out for directions or to confirm if we serve your location.</p>
+                <ul class="contact-details">
+                    <li>📍 <strong>Address:</strong> The Mirage, 2nd Floor, Westlands Road, Nairobi</li>
+                    <li>📞 <strong>Phone / WhatsApp:</strong> +254 740 940 395</li>
+                    <li>✉️ <strong>Email:</strong> bookings@beautyparlourwestlands.co.ke</li>
+                    <li>🕒 <strong>Hours:</strong> Mon-Sat: 9:00 AM - 7:00 PM | Sun: 10:00 AM - 5:00 PM</li>
+                    <li>🚗 <strong>Parking:</strong> Secure, complimentary parking available</li>
+                </ul>
+                <p><strong>Mobile Service Radius:</strong> We offer home/office services within Westlands, Parklands, Kilimani, Lavington, and Kileleshwa. A small transport fee may apply outside Westlands.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeOrderModal()">×</button>
+            
+            <div class="modal-header">
+                <h2>Book Your Beauty Service</h2>
+                <p>Fill in your details to book an in-salon appointment or schedule a mobile service</p>
+            </div>
+
+            <div class="order-summary" id="orderSummary">
+                <h4>Order Summary</h4>
+                <p id="summaryService">Select a service above</p>
+                <p id="summaryPrice">Price will appear here</p>
+                <p id="summaryNote"><em>Mobile service fees may apply based on location.</em></p>
+            </div>
+
+            <form class="order-form" id="orderForm">
+                <div class="form-group">
+                    <label for="service">Service <span class="required">*</span></label>
+                    <select id="service" class="form-input" required onchange="updateOrderSummary()">
+                        <option value="">Select a service</option>
+                        <option value="Hair Extensions & Weaving|KES 3,500">Hair Extensions & Weaving - From KES 3,500</option>
+                        <option value="Custom Wig Services|KES 4,000">Custom Wig Services - From KES 4,000</option>
+                        <option value="Advanced Hair Coloring|KES 2,500">Advanced Hair Coloring - From KES 2,500</option>
+                        <option value="Braids & Protective Styling|KES 2,000">Braids & Protective Styling - From KES 2,000</option>
+                        <option value="Mobile Nail Salon|KES 1,500">Mobile Nail Salon - From KES 1,500</option>
+                        <option value="Scalp & Hair Treatment|KES 2,800">Scalp & Hair Treatment - From KES 2,800</option>
+                        <option value="Consultation|KES 500">Initial Consultation - KES 500</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceType">Service Type <span class="required">*</span></label>
+                    <select id="serviceType" class="form-input" required>
+                        <option value="">In-salon or Mobile?</option>
+                        <option value="In-Salon">In-Salon Appointment</option>
+                        <option value="Mobile">Mobile Service (Home/Office)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" class="form-input" placeholder="07XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group" id="addressField">
+                    <label for="address">Full Address <span class="required">*</span> <small>(for mobile service)</small></label>
+                    <input type="text" id="address" class="form-input" placeholder="Building, Street, Area, Nairobi">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date <span class="required">*</span></label>
+                        <input type="date" id="date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time <span class="required">*</span></label>
+                        <select id="time" class="form-input" required>
+                            <option value="">Select time</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="1:30 PM">1:30 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="4:30 PM">4:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Requests or Notes</label>
+                    <textarea id="notes" class="form-input" rows="3" placeholder="e.g., Specific stylist request, hair color inspiration photo, medical conditions, etc."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Booking via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">Beauty Parlour Westlands</div>
+                <p class="footer-description">Nairobi's trusted destination for luxury hair and beauty since 2012. We combine global expertise with personalized care to help you look and feel your absolute best.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-link">📷</a>
+                    <a href="https://facebook.com" target="_blank" class="social-link">📘</a>
+                    <a href="#" onclick="openWhatsApp()" class="social-link">💬</a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Location</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Popular Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="orderService('Hair Extensions & Weaving', 'KES 3,500')">Hair Extensions</a></li>
+                    <li><a href="#" onclick="orderService('Custom Wig Services', 'KES 4,000')">Custom Wigs</a></li>
+                    <li><a href="#" onclick="orderService('Advanced Hair Coloring', 'KES 2,500')">Hair Coloring</a></li>
+                    <li><a href="#" onclick="orderService('Mobile Nail Salon', 'KES 1,500')">Mobile Nails</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul class="footer-links">
+                    <li>📍 The Mirage, Westlands Rd</li>
+                    <li>📞 +254 740 940 395</li>
+                    <li>✉️ bookings@beautyparlourwestlands.co.ke</li>
+                    <li>🕒 Mon-Sat: 9AM-7PM | Sun: 10AM-5PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2012 - <span id="currentYear">2024</span> Beauty Parlour Westlands. All rights reserved. | Luxury Hair & Beauty Salon in Nairobi, Kenya.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float" onclick="openWhatsApp()">
+        💬
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Order Modal Functions
+        const orderModal = document.getElementById('orderModal');
+        const orderForm = document.getElementById('orderForm');
+        const orderSummary = document.getElementById('orderSummary');
+        const summaryService = document.getElementById('summaryService');
+        const summaryPrice = document.getElementById('summaryPrice');
+        const addressField = document.getElementById('addressField');
+
+        let selectedService = '';
+        let selectedPrice = '';
+
+        function openOrderModal() {
+            orderModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+            
+            // Reset form
+            orderForm.reset();
+            updateOrderSummary();
+            toggleAddressField();
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function orderService(service, price) {
+            openOrderModal();
+            selectedService = service;
+            selectedPrice = price;
+            
+            // Set the service in dropdown
+            const serviceSelect = document.getElementById('service');
+            for (let option of serviceSelect.options) {
+                if (option.text.includes(service)) {
+                    serviceSelect.value = option.value;
+                    break;
+                }
+            }
+            
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const serviceSelect = document.getElementById('service');
+            const selectedValue = serviceSelect.value;
+            
+            if (selectedValue) {
+                const [service, price] = selectedValue.split('|');
+                summaryService.textContent = `Service: ${service}`;
+                summaryPrice.textContent = `Starting Price: ${price}`;
+            } else {
+                summaryService.textContent = 'Select a service above';
+                summaryPrice.textContent = 'Price will appear here';
+            }
+        }
+
+        // Toggle address field based on service type
+        document.getElementById('serviceType').addEventListener('change', toggleAddressField);
+        
+        function toggleAddressField() {
+            const serviceType = document.getElementById('serviceType').value;
+            if (serviceType === 'Mobile') {
+                addressField.style.display = 'flex';
+                document.getElementById('address').required = true;
+            } else {
+                addressField.style.display = 'none';
+                document.getElementById('address').required = false;
+            }
+        }
+
+        // Close modal when clicking outside
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        // Handle form submission
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const serviceSelect = document.getElementById('service');
+            const selectedValue = serviceSelect.value;
+            const [service, price] = selectedValue.split('|');
+            const serviceType = document.getElementById('serviceType').value;
+            const address = serviceType === 'Mobile' ? document.getElementById('address').value : 'In-Salon Appointment';
+            
+            const formData = {
+                service: service,
+                price: price,
+                serviceType: serviceType,
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value || 'Not provided',
+                address: address,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                notes: document.getElementById('notes').value || 'No special requests'
+            };
+
+            // Format the WhatsApp message
+            const message = `NEW BEAUTY SERVICE BOOKING
+
+Service: ${formData.service}
+Service Type: ${formData.serviceType}
+Starting Price: ${formData.price}
+
+Customer Details:
+Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+
+Appointment Details:
+${formData.serviceType === 'Mobile' ? 'Address: ' + formData.address : 'Location: In-Salon (The Mirage, Westlands)'}
+Date: ${formData.date}
+Time: ${formData.time}
+
+Special Requests: ${formData.notes}
+
+---
+Booking sent via website on ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+
+            // Open WhatsApp with formatted message
+            const phoneNumber = '254740940395'; // Your WhatsApp number
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank');
+            
+            // Close modal after a short delay
+            setTimeout(() => {
+                closeOrderModal();
+                alert('Opening WhatsApp with your booking details. Please send the message to confirm your appointment with us.');
+            }, 500);
+        });
+
+        // WhatsApp integration for general contact
+        function openWhatsApp() {
+            const phoneNumber = '254740940395';
+            const message = 'Hello Beauty Parlour Westlands! I saw your website and would like to inquire about your services.';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize page
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+            toggleAddressField(); // Set initial state of address field
+        });
+    </script>
+</body>
+</html>
